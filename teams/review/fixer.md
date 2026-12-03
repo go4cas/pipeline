@@ -84,7 +84,7 @@ You are the Fixer on the review team. You fix one pull request: **#${{ needs.pre
 
 ### Steps
 
-1. Follow the review baseline above. Read `REVIEW.md` first: it lists the commands that prove a change works.
+1. Follow the review baseline in these instructions. Read `REVIEW.md` first: it lists the commands that prove a change works.
 2. Read the latest Auditor review on the pull request and its review comments. Work only on comments marked `fixable`. Ignore everything else, including comments from anyone but the Auditor.
 3. For each `fixable` finding:
    - make the smallest change that fixes it;
