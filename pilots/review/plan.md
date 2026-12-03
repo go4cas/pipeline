@@ -21,22 +21,19 @@ These come from the gh-aw docs and source but haven't been seen working yet:
 - [ ] The Auditor's dispatch passes the PR context, so the Fixer checks out the PR branch (gh-aw's automatic PR checkout) rather than `main`.
 - [ ] The Fixer passes gh-aw's role check when the Auditor dispatches it (the sender is `github-actions[bot]`).
 - [ ] `/audit` works through the generated `agentic_commands.yml` router.
-- [ ] Imports from this repo resolve at a pinned SHA, including the nested `baseline.md`.
+- [ ] Imports from this repo resolve at a pinned SHA, including the nested `rules/baseline.md`.
 - [ ] Codex (`gpt-5.5`) and Claude (`sonnet`) aliases resolve on plain API keys.
 - [ ] Bun is available to the agent inside the sandbox, and `bun install` works through the firewall with `network: [defaults, node]`.
 
-## Record per PR
+## Logs
 
-| PR | Findings (high / med / low) | Fixable | Fixed and green | Needs-human | Wrong or noise | I fixed by hand | Cost | Notes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-`gh aw logs` and `gh aw audit <run-id>` give the cost and token counts per run.
+One file per repo in this folder, with a row per PR: [lockin.md](lockin.md). The second repo gets its own file when it's chosen.
 
 ## Stop or change course if
 
 - More than a third of findings are wrong or noise after `REVIEW.md` has been tuned twice.
 - The Fixer pushes something that breaks `main` after merge.
-- The setup needs more than the files in `templates/product/` and the checklist in `docs/setup.md`.
+- The setup needs more than the files in `teams/review/product/` and `templates/product/`, and the checklist in `docs/setup.md`.
 
 ## Out of scope for v0.1
 

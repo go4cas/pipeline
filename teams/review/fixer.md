@@ -12,7 +12,7 @@ description: Review team, Fixer. Applies the Auditor's fixable findings to one p
 #   write). It is used only to push an empty commit after the fix so the product's CI runs;
 # - the label `needs-human` exists.
 imports:
-  - baseline.md
+  - ./rules/baseline.md
 # One Fixer per pull request at a time.
 concurrency:
   group: review-fix-${{ github.event.inputs.pull_request_number }}

@@ -25,14 +25,16 @@ Only add the keys for the engines your wrappers use.
 
 ## 3. Files (PR)
 
-Copy `templates/product/` into the repo root:
+Copy these files into the product repo:
 
-```
-.github/workflows/review-audit.md     Auditor wrapper
-.github/workflows/review-fix.md       Fixer wrapper (keep this file name)
-.github/workflows/pipeline-checks.yml shared checks caller
-REVIEW.md                              this product's review rules
-```
+| From this repo | To the product | What |
+| --- | --- | --- |
+| `templates/product/.github/workflows/pipeline-checks.yml` | `.github/workflows/pipeline-checks.yml` | Shared checks caller |
+| `teams/review/product/review-audit.md` | `.github/workflows/review-audit.md` | Auditor wrapper |
+| `teams/review/product/review-fix.md` | `.github/workflows/review-fix.md` | Fixer wrapper (keep this file name) |
+| `teams/review/product/REVIEW.md` | `REVIEW.md` | This product's review rules |
+
+For each further team, copy the files in its `product/` folder the same way: wrappers to `.github/workflows/`, everything else to the repo root.
 
 Then:
 

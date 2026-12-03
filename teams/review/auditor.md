@@ -7,7 +7,7 @@ description: Review team, Auditor. Reviews one pull request, posts findings as r
 # - the Fixer wrapper is `.github/workflows/review-fix.md` and takes a `pull_request_number` input;
 # - the label `needs-human` exists.
 imports:
-  - baseline.md
+  - ./rules/baseline.md
 tools:
   github:
     toolsets: [context, repos, pull_requests]
