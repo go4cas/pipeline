@@ -10,7 +10,7 @@ A checklist. Do it once per product. Steps marked **(you)** need the repo owner;
 
 ## 1. Secrets (you)
 
-Add these as repository secrets (Settings → Secrets and variables → Actions), or with `gh aw secrets set NAME`. Values live in the password manager, never in a file.
+Add these as repository secrets (Settings → Secrets and variables → Actions), or with `gh aw secrets set NAME`. Values live in the password manager, never in a file. OpenAI, Anthropic and GitHub show a new key only once: save it to the password manager first, then paste it into GitHub's form. If it's lost, delete the key and make a new one.
 
 | Secret | For | Notes |
 | --- | --- | --- |
@@ -54,7 +54,9 @@ The `needs-human` label is created the first time an agent uses it.
 
 ## 3. Ruleset on `main` (you, after the PR merges)
 
-Settings → Rules → Rulesets → New branch ruleset, target the default branch:
+If the product already has a ruleset on `main` (Lock-In did), edit it: Settings → Rules → Rulesets → open it → **Require status checks to pass** → **+ Add checks** → add `checks / secrets` and `checks / dependencies`, choosing the **GitHub Actions** source → **Save changes**. The names are only offered once those checks have run, so do this after the PR merges. Leave its other rules as they are.
+
+Otherwise, Settings → Rules → Rulesets → New branch ruleset, target the default branch:
 
 - [ ] Require a pull request before merging.
 - [ ] Require status checks: the product's own CI jobs, plus `checks / secrets` and `checks / dependencies` from the pipeline.
