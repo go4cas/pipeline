@@ -5,7 +5,7 @@ A checklist. Do it once per product. Steps marked **(you)** need the repo owner;
 ## Before you start
 
 - [ ] **(you)** The product repo is **public**, or on a paid plan. On GitHub Free, rulesets and required checks aren't enforced on private repos.
-- [ ] **(you)** `gh aw` is installed locally: `gh extension install github/gh-aw`.
+- [ ] **(you)** `gh aw` is installed locally from a **release**: `gh extension install github/gh-aw`. Check with `gh aw version`. A build from source compiles workflows that point at `./actions/setup` in the product, and they fail on their first run.
 - [ ] **(you)** The dependency graph is on: Settings → Advanced Security (or Code security) → Dependency graph → Enable. It's needed for `checks / dependencies`. If that check fails with "Forbidden" on the first PR although the graph is on, re-run it: on Lock-In the re-run passed a few minutes later.
 
 ## 1. Secrets (you)
