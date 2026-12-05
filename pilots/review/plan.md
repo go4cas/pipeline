@@ -35,6 +35,16 @@ One file per repo in this folder, with a row per PR: [lockin.md](lockin.md). The
 - The Fixer pushes something that breaks `main` after merge.
 - The setup needs more than `gh aw add`, the checks caller and the checklist in `docs/setup.md`.
 
+## Decide after the pilot
+
+Parked on purpose so the pilot isn't held up. None of them matters while only one team is installed.
+
+1. **Where agent copies land.** `gh aw add` copies a team's agents and rules loose into the product's `.github/`, and silently keeps the first file if two teams ship the same path. Either keep copies with team-unique file names, or import agents from GitHub by version tag so products only get a cache folder (needs a release step and a `gh aw update` test).
+2. **Naming convention.** Proposed: wrappers `pipeline-<team>-<agent>.md`, display names `Pipeline · <Team> · <Agent>`, team files `<team>-<name>.md`, config `.github/aw/<team>.md`, commits `<type>(<team>):`. Labels, commands and secret names stay as they are. Renaming the Fixer wrapper changes the Auditor's dispatch target.
+3. **One product config file** from a small base package, instead of one per team.
+4. **Profiles** (`profiles/<type>/aw.yml`): test that a profile can include team packages once a second team exists.
+5. **Packaging the checks caller**, which is still copied by hand.
+
 ## Out of scope for v0.1
 
 Other teams (idea, specs, design, architecture, implementation, docs, release), a dashboard, GitHub Projects automation, and the GitHub App. Each waits until this pilot is done.
