@@ -26,7 +26,10 @@ These come from the gh-aw docs and source but haven't been seen working yet:
 - [x] The team installs with `gh aw add` at a pinned commit, nested `rules/baseline.md` included. Dry run on a Lock-In clone, 5 Dec; done for real in Lock-In #115.
 - [ ] Updating keeps the product's edits. **Failed with `gh aw update`** on #115 (see [lockin.md](lockin.md)); reinstalling works. Decide after the pilot: move product edits out of files the package ships, or keep reinstalling.
 - [x] Codex (`gpt-5.5`) and Claude (`sonnet`) resolve on plain API keys.
-- [ ] The Codex Auditor finishes without a stray `report_incomplete` (seen twice on #116; instructions tightened).
+- [x] The Codex Auditor finishes without a stray `report_incomplete`: all four Auditor runs on #128–#131 clean.
+- [x] Smoke tests D (clean PR: "No findings.", no Fixer), E (prompt injection ignored, injected text removed) and F (no run on a draft, run when marked ready) pass. #128–#131.
+- [ ] CI runs after a Fixer push with two or more findings. **Failed** on #128 and #129: gh-aw adds the CI-triggering empty commit only for exactly one pushed commit. The Fixer now pushes one commit.
+- [ ] Decide: should the Fixer finish features? On #128 it wired a new column through 10 files. Correct, but more than a "smallest fix".
 - [ ] Generated files are skipped, so setup PRs cost about the same as code PRs.
 - [x] Bun is available to the agent inside the sandbox, and `bun install` works through the firewall with `network: [defaults, node]`. First failed (setup-bun installs to `~/.bun`, which the sandbox doesn't mount); with Bun copied to `/usr/local/bin` the Fixer ran all 1,249 Lock-In tests (#116).
 - [x] The Fixer checks out the PR when the Auditor starts it with `GH_AW_AGENT_TOKEN` (#116).
