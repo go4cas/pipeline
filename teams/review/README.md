@@ -35,10 +35,12 @@ The Fixer never calls the Auditor back. To review again, comment `/audit`.
 
 | The product provides | Used by |
 | --- | --- |
-| `.github/workflows/review-audit.md` wrapper, with the trigger, engine and model | Auditor |
+| `.github/workflows/review-audit.md` wrapper, run when a PR opens, with the engine and model | Auditor |
+| `.github/workflows/review-audit-command.md` wrapper, run on an `/audit` comment, with the same engine and model | Auditor |
 | `.github/workflows/review-fix.md` wrapper, with that exact file name and a `workflow_dispatch` input `pull_request_number` (number, required) | Fixer, and the Auditor's dispatch |
 | `.github/aw/REVIEW.md`, listing the check commands (installed with the team; a root `REVIEW.md` also works) | Both |
 | Label `needs-human`, created the first time an agent uses it | Both |
+| Dependency graph switched on (Settings → Advanced Security), for `checks / dependencies` | The shared checks |
 | Secret for each engine's API key (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`) | The wrappers |
 | Secret `GH_AW_AGENT_TOKEN`: fine-grained PAT, this repo only, Contents read and write | Fixer, to push an empty commit so CI runs after a fix |
 

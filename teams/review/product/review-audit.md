@@ -4,16 +4,13 @@ description: Runs the pipeline's Auditor on a pull request. Thin wrapper; the te
 # This wrapper picks the trigger, engine and model. Everything else comes from the import.
 # Install with `gh aw add go4cas/pipeline/teams/review@<commit>`: it pins the import below to
 # that commit. To install by hand, replace the import with go4cas/pipeline/teams/review/auditor.md@<commit>.
+# Runs when a pull request opens. `/audit` comments go to review-audit-command.md instead:
+# a workflow with a slash command treats an opening PR as a command too, and then runs only
+# if the PR description starts with `/audit`.
 on:
   pull_request:
     types: [opened, reopened, ready_for_review]
-  # `/audit` in a PR comment re-runs the Auditor. Centralized mode routes it through a
-  # generated agentic_commands.yml, because slash commands and pull_request can't share a workflow.
-  slash_command:
-    name: audit
-    strategy: centralized
-    events: [pull_request_comment]
-if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+if: github.event.pull_request.draft == false
 permissions:
   contents: read
   pull-requests: read

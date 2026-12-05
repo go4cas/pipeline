@@ -20,7 +20,8 @@ These come from the gh-aw docs and source but haven't been seen working yet:
 - [ ] The Fixer's push plus the `GH_AW_AGENT_TOKEN` empty commit makes the product's required checks run.
 - [ ] The Auditor's dispatch passes the PR context, so the Fixer checks out the PR branch (gh-aw's automatic PR checkout) rather than `main`.
 - [ ] The Fixer passes gh-aw's role check when the Auditor dispatches it (the sender is `github-actions[bot]`).
-- [ ] `/audit` works through the generated `agentic_commands.yml` router.
+- [ ] The Auditor runs on its own when a PR opens, and again on an `/audit` comment.
+- [ ] Dependency review passes once the product's dependency graph is on.
 - [x] The team installs with `gh aw add` at a pinned commit, nested `rules/baseline.md` included, and `gh aw update` finds it. Dry run on a Lock-In clone, 5 Dec.
 - [ ] Codex (`gpt-5.5`) and Claude (`sonnet`) aliases resolve on plain API keys.
 - [ ] Bun is available to the agent inside the sandbox, and `bun install` works through the firewall with `network: [defaults, node]`.

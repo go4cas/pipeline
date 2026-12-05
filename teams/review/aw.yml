@@ -7,6 +7,9 @@ includes:
   - source: product/review-audit.md
     destination: .github/workflows/review-audit.md
     kind: agentic-workflow
+  - source: product/review-audit-command.md
+    destination: .github/workflows/review-audit-command.md
+    kind: agentic-workflow
   - source: product/review-fix.md
     destination: .github/workflows/review-fix.md
     kind: agentic-workflow

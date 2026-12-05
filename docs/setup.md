@@ -6,6 +6,7 @@ A checklist. Do it once per product. Steps marked **(you)** need the repo owner;
 
 - [ ] **(you)** The product repo is **public**, or on a paid plan. On GitHub Free, rulesets and required checks aren't enforced on private repos.
 - [ ] **(you)** `gh aw` is installed locally: `gh extension install github/gh-aw`.
+- [ ] **(you)** The dependency graph is on: Settings → Advanced Security (or Code security) → Dependency graph → Enable. Without it, `checks / dependencies` fails with "Forbidden".
 
 ## 1. Secrets (you)
 
@@ -31,7 +32,7 @@ Use a full commit SHA from this repo. The command installs the team from its `aw
 
 | Added to the product | What |
 | --- | --- |
-| `.github/workflows/review-audit.md`, `review-fix.md` | The wrappers, with `source:` and `source-sha:` recording the pipeline commit |
+| `.github/workflows/review-audit.md`, `review-audit-command.md`, `review-fix.md` | The wrappers, with `source:` recording the pipeline commit. The Auditor has two: one runs when a PR opens, the other on an `/audit` comment |
 | `.github/workflows/*.lock.yml` | The compiled workflows GitHub actually runs |
 | `.github/auditor.md`, `.github/fixer.md`, `.github/rules/` | Copies of the agents and their rules at that commit |
 | `.github/aw/REVIEW.md` | This product's review rules, to edit |
@@ -45,8 +46,8 @@ Then:
 - [ ] Copy `templates/product/.github/workflows/pipeline-checks.yml` to `.github/workflows/` and replace `PIPELINE_SHA` with the same commit. It isn't packaged yet.
 - [ ] In `review-fix.md`, change the **product toolchain** block (`runtimes`, `network`, `steps`) to match the product.
 - [ ] Edit `.github/aw/REVIEW.md`: the check commands, what to watch for, what not to touch.
-- [ ] Change engines and models in the wrappers if you want something other than the defaults.
-- [ ] Run `gh aw compile --approve` and check the secrets it lists are only the keys above. It also writes the `agentic_commands.yml` router for `/audit`.
+- [ ] Change engines and models in the wrappers if you want something other than the defaults. Keep both Auditor wrappers on the same engine and model.
+- [ ] Run `gh aw compile --approve` and check the model keys it lists are only the ones above. The other names in the lock files (`GH_AW_*`, `COPILOT_GITHUB_TOKEN`) are optional gh-aw settings and can stay unset.
 - [ ] Commit and open a PR.
 
 The `needs-human` label is created the first time an agent uses it.
