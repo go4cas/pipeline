@@ -10,7 +10,6 @@ description: Review team, Fixer. Applies the Auditor's fixable findings to one p
 #   default branch and only the sandboxed agent sees the PR's code;
 # - the secret `GH_AW_AGENT_TOKEN` exists (fine-grained PAT, this repo only, Contents read and
 #   write). It is used only to push an empty commit after the fix so the product's CI runs;
-# - the label `needs-human` exists.
 imports:
   - ./rules/baseline.md
 # One Fixer per pull request at a time.
@@ -73,6 +72,7 @@ safe-outputs:
   add-labels:
     target: ${{ needs.preflight.outputs.pull_request_number }}
     allowed: [needs-human]
+    create-if-missing: true
     max: 1
   noop:
     report-as-issue: false

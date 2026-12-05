@@ -13,8 +13,3 @@ includes:
 resources:
   - source: product/REVIEW.md
     destination: .github/aw/REVIEW.md
-config:
-  - type: repo-label
-    name: needs-human
-    description: An agent needs a decision from you, or a fix failed its checks
-    color: d73a4a
