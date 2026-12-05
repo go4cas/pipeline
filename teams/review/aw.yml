@@ -1,0 +1,20 @@
+# gh-aw package manifest for the Review team.
+# Install into a product with: gh aw add go4cas/pipeline/teams/review@<commit>
+manifest-version: "1"
+name: Review team
+description: An Auditor and a Fixer that review every pull request, fix what they safely can and leave the merge to you.
+includes:
+  - source: product/review-audit.md
+    destination: .github/workflows/review-audit.md
+    kind: agentic-workflow
+  - source: product/review-fix.md
+    destination: .github/workflows/review-fix.md
+    kind: agentic-workflow
+resources:
+  - source: product/REVIEW.md
+    destination: .github/aw/REVIEW.md
+config:
+  - type: repo-label
+    name: needs-human
+    description: An agent needs a decision from you, or a fix failed its checks
+    color: d73a4a

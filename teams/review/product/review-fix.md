@@ -2,7 +2,8 @@
 name: "Review: Fixer"
 description: Runs the pipeline's Fixer on a pull request. The Auditor dispatches it; you can also run it by hand.
 # This wrapper picks the trigger, engine, model and the product's toolchain.
-# Replace PIPELINE_SHA with a full commit SHA from go4cas/pipeline, then run `gh aw compile`.
+# Install with `gh aw add go4cas/pipeline/teams/review@<commit>`: it pins the import below to
+# that commit. To install by hand, replace the import with go4cas/pipeline/teams/review/fixer.md@<commit>.
 # The file name must stay `review-fix.md`: the Auditor dispatches it by that name.
 on:
   workflow_dispatch:
@@ -19,7 +20,7 @@ engine:
   id: claude
   model: sonnet
 imports:
-  - go4cas/pipeline/teams/review/fixer.md@PIPELINE_SHA
+  - ../fixer.md
 # --- Product toolchain: change this block per product. Example: Bun. ---
 runtimes:
   bun:
@@ -35,4 +36,4 @@ steps:
 timeout-minutes: 30
 ---
 
-<!-- Product notes for the Fixer go here. The check commands live in REVIEW.md. -->
+<!-- Product notes for the Fixer go here. The check commands live in .github/aw/REVIEW.md. -->

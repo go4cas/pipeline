@@ -1,6 +1,6 @@
 # Review rules
 
-The pipeline's review team reads this file before every review and fix. It adds to the pipeline's review baseline and wins where they disagree. Keep it short.
+Installed at `.github/aw/REVIEW.md`. The pipeline's review team reads this file before every review and fix. It adds to the pipeline's review baseline and wins where they disagree. Keep it short.
 
 ## Checks
 
@@ -23,9 +23,8 @@ What matters most in this product. Examples; replace them.
 
 Paths the agents must never change.
 
-- `.github/workflows/`
+- `.github/`, which includes this file
 - `bun.lock`
-- `REVIEW.md`
 
 ## Out of scope
 
