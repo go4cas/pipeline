@@ -19,34 +19,39 @@ Add these as repository secrets (Settings → Secrets and variables → Actions)
 
 Only add the keys for the engines your wrappers use.
 
-## 2. Labels (you)
+## 2. Install the team (PR)
 
-- [ ] `needs-human`: the agents add it when a finding needs a decision or a fix failed.
+From a clone of the product repo, on a new branch:
 
-## 3. Files (PR)
+```sh
+gh aw add go4cas/pipeline/teams/review@<commit>
+```
 
-Copy these files into the product repo:
+Use a full commit SHA from this repo. The command installs the team from its `aw.yml`:
 
-| From this repo | To the product | What |
-| --- | --- | --- |
-| `templates/product/.github/workflows/pipeline-checks.yml` | `.github/workflows/pipeline-checks.yml` | Shared checks caller |
-| `teams/review/product/review-audit.md` | `.github/workflows/review-audit.md` | Auditor wrapper |
-| `teams/review/product/review-fix.md` | `.github/workflows/review-fix.md` | Fixer wrapper (keep this file name) |
-| `teams/review/product/REVIEW.md` | `REVIEW.md` | This product's review rules |
+| Added to the product | What |
+| --- | --- |
+| `.github/workflows/review-audit.md`, `review-fix.md` | The wrappers, with `source:` and `source-sha:` recording the pipeline commit |
+| `.github/workflows/*.lock.yml` | The compiled workflows GitHub actually runs |
+| `.github/auditor.md`, `.github/fixer.md`, `.github/rules/` | Copies of the agents and their rules at that commit |
+| `.github/aw/REVIEW.md` | This product's review rules, to edit |
+| `.github/aw/packages/*.json` | What was installed, from which commit, with checksums, so `gh aw update` and removal work |
+| `.gitattributes` | Marks lock files as generated |
 
-For each further team, copy the files in its `product/` folder the same way: wrappers to `.github/workflows/`, everything else to the repo root.
+The first install in a repo also adds `.github/skills/agentic-workflows/` and `.vscode/settings.json` for Copilot and VS Code. Leave them out of the commit unless you want them.
 
 Then:
 
-- [ ] Replace every `PIPELINE_SHA` with the full commit SHA of the pipeline version you want.
+- [ ] Copy `templates/product/.github/workflows/pipeline-checks.yml` to `.github/workflows/` and replace `PIPELINE_SHA` with the same commit. It isn't packaged yet.
 - [ ] In `review-fix.md`, change the **product toolchain** block (`runtimes`, `network`, `steps`) to match the product.
-- [ ] Edit `REVIEW.md`: the check commands, what to watch for, what not to touch.
-- [ ] Pick engines and models in the wrappers if you want something other than the defaults.
-- [ ] Run `gh aw compile`. It writes a `.lock.yml` per wrapper, the `agentic_commands.yml` router for `/audit`, and caches the imports under `.github/aw/`. Commit all of it.
+- [ ] Edit `.github/aw/REVIEW.md`: the check commands, what to watch for, what not to touch.
+- [ ] Change engines and models in the wrappers if you want something other than the defaults.
+- [ ] Run `gh aw compile --approve` and check the secrets it lists are only the keys above. It also writes the `agentic_commands.yml` router for `/audit`.
+- [ ] Commit and open a PR.
 
-The first compile asks you to approve new secrets (`--approve`). Check that the list is only the keys above.
+The `needs-human` label is created the first time an agent uses it.
 
-## 4. Ruleset on `main` (you, after the PR merges)
+## 3. Ruleset on `main` (you, after the PR merges)
 
 Settings → Rules → Rulesets → New branch ruleset, target the default branch:
 
@@ -56,7 +61,7 @@ Settings → Rules → Rulesets → New branch ruleset, target the default branc
 
 Leave "require approvals" off while you're the only maintainer; the merge itself is your approval.
 
-## 5. Smoke test
+## 4. Smoke test
 
 - [ ] Open a small PR with a deliberate, fixable bug and a test that would catch it.
 - [ ] The Auditor reviews it and dispatches the Fixer.
@@ -65,4 +70,4 @@ Leave "require approvals" off while you're the only maintainer; the merge itself
 
 ## Updating the pipeline version
 
-Bump `PIPELINE_SHA` in the wrappers and the checks caller, run `gh aw compile`, and open a PR. Changing only the prompt text of a team needs no recompile in this repo, but the product still has to bump the SHA to get it.
+Run `gh aw update` on a branch. It fetches the newer team files, merges them with your local edits (the toolchain block, engines, `REVIEW.md`), recompiles and records the new commit. Bump the checks caller's SHA by hand, then open a PR.

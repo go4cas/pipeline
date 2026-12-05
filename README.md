@@ -25,9 +25,10 @@ This repo is the **blueprint**: the team definitions, shared checks and template
 ```
 teams/<team>/
   README.md              team card: agents, flow, contract with a product
+  aw.yml                 package manifest: what `gh aw add` installs in a product
   <agent>.md             one file per agent, at the team root
   rules/                 prompt fragments the team's agents import
-  product/               what a product copies to use this team
+  product/               the files a product gets: wrappers and config
 shared/                  cross-team fragments (none yet)
 templates/product/       product-wide files, whatever the teams
 .github/workflows/       reusable deterministic checks
@@ -40,7 +41,7 @@ docs/                    setup and other guides
 | Agent | `teams/<team>/<agent>.md` | **Always at the team root.** A product imports agents from GitHub, and a remote import can only reach files in its own folder or below. An agent in a subfolder couldn't import `rules/`. |
 | Team rules | `teams/<team>/rules/` | Imported by that team's agents only, always as `./rules/<file>.md`. Without the `./`, a local compile looks in the product's `.github/workflows/` instead. |
 | Cross-team rules | `shared/` | Imported by the product wrapper, next to the agent, because an agent can't reach up to `shared/`. |
-| Product wrappers and config | `teams/<team>/product/` | Copied into the product: wrappers to `.github/workflows/`, config to the repo root. |
+| Product wrappers and config | `teams/<team>/product/` | Installed by `gh aw add` through the team's `aw.yml`: wrappers to `.github/workflows/`, config to `.github/aw/`. |
 | Product-wide files | `templates/product/` | Same path in the product as here. |
 | Deterministic checks | `.github/workflows/` | GitHub only runs reusable workflows from there. No agents. |
 | Pilot | `pilots/<team>/` | `plan.md` with the goal and done criteria, and `<repo>.md` logs. |
@@ -50,9 +51,9 @@ Make a folder only when its first file exists.
 
 ## Using a team in a product
 
-See [docs/setup.md](docs/setup.md). In short: copy the team's `product/` files and `templates/product/` into the product repo, replace `PIPELINE_SHA` with a commit SHA from this repo, edit `REVIEW.md`, add the secrets and run `gh aw compile`.
+See [docs/setup.md](docs/setup.md). In short: add the secrets, run `gh aw add go4cas/pipeline/teams/<team>@<commit>` in the product, edit `.github/aw/REVIEW.md` and the toolchain block, and open a PR.
 
-Products pin a full commit SHA, never a branch, so a change here reaches a product only when that product bumps the SHA in a PR of its own.
+Products install a full commit SHA, never a branch, so a change here reaches a product only when that product runs `gh aw update` in a PR of its own.
 
 ## Rules for this repo
 
