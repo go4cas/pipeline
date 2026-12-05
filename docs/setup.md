@@ -16,7 +16,7 @@ Add these as repository secrets (Settings → Secrets and variables → Actions)
 | --- | --- | --- |
 | `OPENAI_API_KEY` | Auditor (Codex) | An API key. ChatGPT sign-in isn't supported. gh-aw also accepts `CODEX_API_KEY`. |
 | `ANTHROPIC_API_KEY` | Fixer (Claude) | An API key from the Anthropic Console. Claude subscription tokens (`CLAUDE_CODE_OAUTH_TOKEN`) are ignored. |
-| `GH_AW_AGENT_TOKEN` | Fixer | Fine-grained PAT, **this repo only**, permission **Contents: read and write**, 90-day expiry. Used only to push an empty commit after a fix so CI runs; pushes made with the default token don't trigger workflows. Replace with a GitHub App later. |
+| `GH_AW_AGENT_TOKEN` | Auditor, Fixer | Fine-grained PAT, **this repo only**, permissions **Contents: read and write** and **Actions: read and write**, 90-day expiry. The Auditor uses it to start the Fixer: gh-aw won't check out a PR in a run started with the default token. The Fixer uses it to push an empty commit after a fix so CI runs; pushes made with the default token don't trigger workflows. Runs it starts show as started by the token's owner. Replace with a GitHub App later. |
 
 Only add the keys for the engines your wrappers use.
 

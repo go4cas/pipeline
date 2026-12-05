@@ -18,9 +18,11 @@
 These come from the gh-aw docs and source but haven't been seen working yet:
 
 - [ ] The Fixer's push plus the `GH_AW_AGENT_TOKEN` empty commit makes the product's required checks run.
-- [ ] The Auditor's dispatch passes the PR context, so the Fixer checks out the PR branch (gh-aw's automatic PR checkout) rather than `main`.
-- [ ] The Fixer passes gh-aw's role check when the Auditor dispatches it (the sender is `github-actions[bot]`).
-- [ ] The Auditor runs on its own when a PR opens, and again on an `/audit` comment.
+- [x] The Auditor's dispatch passes the PR context (`aw_context` named #116). Lock-In #116.
+- [x] The Auditor finds a planted bug, marks it `fixable` and starts the Fixer, on Codex `gpt-5.5` with an API key. Lock-In #116.
+- [x] `/audit` re-runs the Auditor from its own wrapper. Lock-In #116.
+- [ ] The Fixer can check out the PR when the Auditor starts it. **Failed with the default token** on Lock-In #116: gh-aw refuses a PR checkout in a run `github-actions[bot]` started unless its own router started it. Now started with `GH_AW_AGENT_TOKEN`.
+- [x] The Auditor runs on its own when a PR opens (Lock-In #118), and again on an `/audit` comment (#116).
 - [ ] Dependency review passes once the product's dependency graph is on.
 - [x] The team installs with `gh aw add` at a pinned commit, nested `rules/baseline.md` included. Dry run on a Lock-In clone, 5 Dec; done for real in Lock-In #115.
 - [ ] Updating keeps the product's edits. **Failed with `gh aw update`** on #115 (see [lockin.md](lockin.md)); reinstalling works. Decide after the pilot: move product edits out of files the package ships, or keep reinstalling.

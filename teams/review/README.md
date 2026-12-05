@@ -42,7 +42,7 @@ The Fixer never calls the Auditor back. To review again, comment `/audit`.
 | Label `needs-human`, created the first time an agent uses it | Both |
 | Dependency graph switched on (Settings → Advanced Security), for `checks / dependencies` | The shared checks |
 | Secret for each engine's API key (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`) | The wrappers |
-| Secret `GH_AW_AGENT_TOKEN`: fine-grained PAT, this repo only, Contents read and write | Fixer, to push an empty commit so CI runs after a fix |
+| Secret `GH_AW_AGENT_TOKEN`: fine-grained PAT, this repo only, Contents and Actions read and write | Auditor, to start the Fixer; Fixer, to push an empty commit so CI runs after a fix |
 
 `gh aw add go4cas/pipeline/teams/review@<commit>` installs the wrappers and `REVIEW.md` from [product/](product/); the secrets are yours to add. Setup steps are in [docs/setup.md](../../docs/setup.md).
 
