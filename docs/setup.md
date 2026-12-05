@@ -44,7 +44,7 @@ The first install in a repo also adds `.github/skills/agentic-workflows/` and `.
 Then:
 
 - [ ] Copy `templates/product/.github/workflows/pipeline-checks.yml` to `.github/workflows/` and replace `PIPELINE_SHA` with the same commit. It isn't packaged yet.
-- [ ] In `review-fix.md`, change the **product toolchain** block (`runtimes`, `network`, `steps`) to match the product.
+- [ ] In `review-fix.md`, change the **product toolchain** block (`runtimes`, `network`, `steps`) to match the product. The agent's sandbox sees system paths (`/usr`, `/opt`) but not tools installed under the runner's home, such as `~/.bun`: copy those into `/usr/local/bin`, as the Bun example does. `apt-get` installs are fine.
 - [ ] Edit `.github/aw/REVIEW.md`: the check commands, what to watch for, what not to touch.
 - [ ] Change engines and models in the wrappers if you want something other than the defaults. Keep both Auditor wrappers on the same engine and model.
 - [ ] Run `gh aw compile --approve` and check the model keys it lists are only the ones above. The other names in the lock files (`GH_AW_*`, `COPILOT_GITHUB_TOKEN`) are optional gh-aw settings and can stay unset.

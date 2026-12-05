@@ -30,6 +30,9 @@ network:
 # Host steps run on the default branch, before gh-aw checks out the PR. Install the PR's
 # own dependencies from inside the agent (REVIEW.md lists `bun install` first).
 steps:
+  # The agent's sandbox sees system paths but not ~/.bun, where setup-bun installs it.
+  - name: Put Bun on a system path for the agent
+    run: sudo install -m 0755 "$(command -v bun)" /usr/local/bin/bun && sudo ln -sf /usr/local/bin/bun /usr/local/bin/bunx
   - name: Install dependencies
     run: bun install --frozen-lockfile
 # --- End product toolchain ---
