@@ -22,7 +22,8 @@ These come from the gh-aw docs and source but haven't been seen working yet:
 - [ ] The Fixer passes gh-aw's role check when the Auditor dispatches it (the sender is `github-actions[bot]`).
 - [ ] The Auditor runs on its own when a PR opens, and again on an `/audit` comment.
 - [ ] Dependency review passes once the product's dependency graph is on.
-- [x] The team installs with `gh aw add` at a pinned commit, nested `rules/baseline.md` included, and `gh aw update` finds it. Dry run on a Lock-In clone, 5 Dec.
+- [x] The team installs with `gh aw add` at a pinned commit, nested `rules/baseline.md` included. Dry run on a Lock-In clone, 5 Dec; done for real in Lock-In #115.
+- [ ] Updating keeps the product's edits. **Failed with `gh aw update`** on #115 (see [lockin.md](lockin.md)); reinstalling works. Decide after the pilot: move product edits out of files the package ships, or keep reinstalling.
 - [ ] Codex (`gpt-5.5`) and Claude (`sonnet`) aliases resolve on plain API keys.
 - [ ] Bun is available to the agent inside the sandbox, and `bun install` works through the firewall with `network: [defaults, node]`.
 

@@ -71,4 +71,10 @@ Leave "require approvals" off while you're the only maintainer; the merge itself
 
 ## Updating the pipeline version
 
-Run `gh aw update` on a branch. It fetches the newer team files, merges them with your local edits (the toolchain block, engines, `REVIEW.md`), recompiles and records the new commit. Bump the checks caller's SHA by hand, then open a PR.
+**Don't use `gh aw update` for now.** On Lock-In it overwrote the Fixer's toolchain block, refused to continue because `REVIEW.md` had been edited, and moved one import to a different layout (`.github/aw/imports/`). See [pilots/review/lockin.md](../pilots/review/lockin.md).
+
+Until that's solved, reinstall on a branch:
+
+1. Save `.github/aw/REVIEW.md` and the toolchain block in `review-fix.md`, plus any engine or model changes.
+2. Delete the team's files (the table in step 2) and run `gh aw add go4cas/pipeline/teams/<team>@<new commit>`.
+3. Put your edits back, bump the checks caller's SHA, run `gh aw compile --approve` and open a PR. The diff should show only the pipeline's changes.
