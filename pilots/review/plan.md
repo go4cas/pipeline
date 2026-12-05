@@ -17,7 +17,7 @@
 
 These come from the gh-aw docs and source but haven't been seen working yet:
 
-- [ ] The Fixer's push plus the `GH_AW_AGENT_TOKEN` empty commit makes the product's required checks run.
+- [x] The Fixer's push plus the `GH_AW_AGENT_TOKEN` empty commit makes the product's required checks run. Lock-In #116: all four ran and passed.
 - [x] The Auditor's dispatch passes the PR context (`aw_context` named #116). Lock-In #116.
 - [x] The Auditor finds a planted bug, marks it `fixable` and starts the Fixer, on Codex `gpt-5.5` with an API key. Lock-In #116.
 - [x] `/audit` re-runs the Auditor from its own wrapper. Lock-In #116.
@@ -25,8 +25,10 @@ These come from the gh-aw docs and source but haven't been seen working yet:
 - [ ] Dependency review passes once the product's dependency graph is on.
 - [x] The team installs with `gh aw add` at a pinned commit, nested `rules/baseline.md` included. Dry run on a Lock-In clone, 5 Dec; done for real in Lock-In #115.
 - [ ] Updating keeps the product's edits. **Failed with `gh aw update`** on #115 (see [lockin.md](lockin.md)); reinstalling works. Decide after the pilot: move product edits out of files the package ships, or keep reinstalling.
-- [ ] Codex (`gpt-5.5`) and Claude (`sonnet`) aliases resolve on plain API keys.
-- [ ] Bun is available to the agent inside the sandbox, and `bun install` works through the firewall with `network: [defaults, node]`. **Failed** on Lock-In #116: setup-bun installs to `~/.bun`, which the sandbox doesn't mount. Now copied to `/usr/local/bin`.
+- [x] Codex (`gpt-5.5`) and Claude (`sonnet`) resolve on plain API keys.
+- [ ] The Codex Auditor finishes without a stray `report_incomplete` (seen twice on #116; instructions tightened).
+- [ ] Generated files are skipped, so setup PRs cost about the same as code PRs.
+- [x] Bun is available to the agent inside the sandbox, and `bun install` works through the firewall with `network: [defaults, node]`. First failed (setup-bun installs to `~/.bun`, which the sandbox doesn't mount); with Bun copied to `/usr/local/bin` the Fixer ran all 1,249 Lock-In tests (#116).
 - [x] The Fixer checks out the PR when the Auditor starts it with `GH_AW_AGENT_TOKEN` (#116).
 - [x] The Fixer doesn't push when it can't run the checks; it labels `needs-human` and says why (#116).
 
