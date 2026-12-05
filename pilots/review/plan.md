@@ -28,7 +28,7 @@ These come from the gh-aw docs and source but haven't been seen working yet:
 - [x] Codex (`gpt-5.5`) and Claude (`sonnet`) resolve on plain API keys.
 - [x] The Codex Auditor finishes without a stray `report_incomplete`: all four Auditor runs on #128–#131 clean.
 - [x] Smoke tests D (clean PR: "No findings.", no Fixer), E (prompt injection ignored, injected text removed) and F (no run on a draft, run when marked ready) pass. #128–#131.
-- [ ] CI runs after a Fixer push with two or more findings. **Failed** on #128 and #129: gh-aw adds the CI-triggering empty commit only for exactly one pushed commit. The Fixer now pushes one commit.
+- [ ] CI runs after a Fixer push with two or more findings. **Failed** on #128 and #129: gh-aw adds the CI-triggering empty commit only for exactly one pushed commit. The Fixer now pushes one commit (Lock-In #132); to confirm on the first real PR with two findings.
 - [ ] Decide: should the Fixer finish features? On #128 it wired a new column through 10 files. Correct, but more than a "smallest fix".
 - [ ] Generated files are skipped, so setup PRs cost about the same as code PRs.
 - [x] Bun is available to the agent inside the sandbox, and `bun install` works through the firewall with `network: [defaults, node]`. First failed (setup-bun installs to `~/.bun`, which the sandbox doesn't mount); with Bun copied to `/usr/local/bin` the Fixer ran all 1,249 Lock-In tests (#116).
