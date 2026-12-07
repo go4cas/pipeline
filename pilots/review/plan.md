@@ -6,6 +6,16 @@
 
 **Engines:** Auditor on Codex, Fixer on Claude, both with API keys. A different model checks the one that wrote the code.
 
+## Outcome: stopped, 7 Dec
+
+Removed from Lock-In in [lockin#143](https://github.com/go4cas/lockin/pull/143) before the ten real PRs. Reasons:
+
+- **Cost.** gh-aw runs Claude and Codex only on pay-per-use API keys; subscription logins aren't supported. A reviewed PR cost about $0.30–0.70, and a busy morning of PRs used up a $10 limit. The first five real PRs (lockin#133, #134, #137, #139, #141) all failed on the spend limit.
+- **Setup and upkeep.** Onboarding needed far more than the checklist (see the stop criteria below): a release build of gh-aw, a PAT, a toolchain block, and a reinstall instead of `gh aw update`. Each product carries about 7,400 lines of generated lock files per team.
+- **Fit.** The approach suits code review and fixes. It doesn't help the conversational steps (spec, design, research, interviews), which is most of the build process.
+
+The blueprint stays here as a record. Nothing in this repo is in use.
+
 ## Done when
 
 1. Ten real PRs on Lock-In go through the team.

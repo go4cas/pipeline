@@ -4,7 +4,7 @@ Teams of AI agents that run my build process inside GitHub. Built on [GitHub Age
 
 This repo is the **blueprint**: the team definitions, shared checks and templates. Each product repo keeps thin wrappers that pick the trigger, the engine and the model, and import a team from here at a pinned commit.
 
-**Status: v0.1.** One team, Review, being piloted on one product. Nothing else yet, on purpose.
+**Status: stopped.** v0.1 had one team, Review, piloted on Lock-In and removed on 7 Dec 2026: pay-per-use cost and setup weight outweighed the benefit. See [the pilot's outcome](pilots/review/plan.md#outcome-stopped-7-dec). Kept as a record; nothing here is in use.
 
 ## How it works
 
@@ -18,7 +18,7 @@ This repo is the **blueprint**: the team definitions, shared checks and template
 
 | Team | Covers | Agents | Status |
 | --- | --- | --- | --- |
-| [Review](teams/review/) | Steps 10 to 13: merge, audit, reports, fixes | Auditor, Fixer | Pilot |
+| [Review](teams/review/) | Steps 10 to 13: merge, audit, reports, fixes | Auditor, Fixer | Pilot stopped |
 
 ## Layout
 
